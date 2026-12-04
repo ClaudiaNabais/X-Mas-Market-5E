@@ -192,7 +192,7 @@ function studentIcons(assigned,capacity){
 }
 function schedulePanel(cfg,rows){
  const slots=[];for(let n=timeMinutes(cfg.start);n+30<=timeMinutes(cfg.end);n+=30){const start=timeLabel(n),end=timeLabel(n+30);slots.push({start,end,students:rows.filter(e=>e.start_time===start&&e.role==='Aluno'),adults:rows.filter(e=>e.start_time===start&&e.end_time===end&&e.role==='Adulto responsável')});}
- let h='<article class="schedule-panel"><h3>Escalas da banca</h3><p class="schedule-subtitle">'+slots.length+' turnos · 30 minutos por turno</p>';
+ let h='<article class="schedule-panel"><h3>Turnos</h3><p class="schedule-subtitle">'+slots.length+' turnos · 30 minutos por turno</p>';
  if(!slots.length)return h+'<p>Sem turnos definidos.</p></article>';
  const count=Math.max(Number(cfg.capacity)||0,...slots.map(s=>s.students.length));
  const perRow=Math.min(Math.ceil(slots.length/2),window.matchMedia("(max-width:600px)").matches? (window.innerWidth<360?2:3):Infinity);
