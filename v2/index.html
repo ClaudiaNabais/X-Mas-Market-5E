@@ -196,7 +196,7 @@ function schedulePanel(cfg,rows){
  if(!slots.length)return h+'<p>Sem turnos definidos.</p></article>';
  const count=Math.max(Number(cfg.capacity)||0,...slots.map(s=>s.students.length));
  const perRow=Math.min(Math.ceil(slots.length/2),window.matchMedia("(max-width:600px)").matches? (window.innerWidth<360?2:3):Infinity);
- h+='<div class="schedule-scroll" tabindex="0" role="region" aria-label="Horário das escalas">';
+ h+='<div class="schedule-scroll" tabindex="0" role="region" aria-label="Horário dos turnos">';
  for(let offset=0;offset<slots.length;offset+=perRow){
  const group=slots.slice(offset,offset+perRow);
  h+='<table class="schedule-table" aria-label="Turnos '+(offset+1)+' a '+(offset+group.length)+'" style="--schedule-min:'+(perRow*116)+'px;width:max('+(group.length/perRow*100)+'%, '+(group.length*116)+'px)"><thead><tr>'+group.map(s=>`<th scope="col"><strong>${esc(s.start)} – ${esc(s.end)}</strong>${studentIcons(s.students.length,Number(cfg.capacity)||0)}</th>`).join('')+'</tr></thead><tbody><tr class="schedule-adults">'+group.map(s=>'<td>'+ (s.adults.length?s.adults.map(a=>`<span class="schedule-badge">${esc(a.contributor)}</span>`).join(''):'<span class="schedule-badge missing">Adulto por definir</span>')+'</td>').join('')+'</tr>';
